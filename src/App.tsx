@@ -1776,8 +1776,13 @@ export function Board(){
         <button
           className={"tv-sound"+(soundOn?" enabled":"")}
           onClick={()=>{
-            if(soundOn){setSoundOn(false);audioRef.current?.setVolume(0);}
-            else enableSound();
+            if(soundOn){
+              setSoundOn(false);
+              audioRef.current?.close();
+              audioRef.current=null;
+            }else{
+              enableSound();
+            }
           }}
         >
           {soundOn?"🔊 SILENCIAR":"🔇 ACTIVAR SONIDO"}
