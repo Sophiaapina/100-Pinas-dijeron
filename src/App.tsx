@@ -1291,7 +1291,7 @@ export function Board(){
     b?.round_no===g.round_no&&
     !!duelPlayer;
 
-  return <div className={"tv-screen"+(noiseFlash?" noise-flash":"")}>
+  return <div className={["tv-screen",noiseFlash?"noise-flash":"",g.status==="lobby"&&tvScreen==="waiting"?"tv-is-lobby":"",tvScreen==="rules"?"tv-is-rules":"",["playing","paused"].includes(g.status)?"tv-is-playing":""].filter(Boolean).join(" ")}>
     <style>{`
       .tv-screen{
         min-height:100vh;
@@ -2000,7 +2000,7 @@ export function Board(){
           </div>
         </main>
 
-        <aside className="tv-qr">
+        {g.status==="lobby"&&tvScreen==="waiting"&&<aside className="tv-qr">
           <h3>📱 ¡ÚNETE AL JUEGO!</h3>
           <QRCodeSVG
             value={playerUrl}
@@ -2013,7 +2013,7 @@ export function Board(){
           <p>Escanea para entrar</p>
           <p className="tv-code">{g.code}</p>
           <p>CÓDIGO DE LA SALA</p>
-        </aside>
+        </aside>}
       </div>
 
       <footer className="tv-footer">
