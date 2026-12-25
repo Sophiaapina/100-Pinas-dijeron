@@ -25,7 +25,7 @@ begin
     raise exception 'El registro de equipos ya está cerrado';
   end if;
   if auth.uid() is null then raise exception 'Inicia la sesión del teléfono'; end if;
-  if p_team_idx not in (1,2) then raise exception 'Selecciona uno de los dos equipos'; end if;
+  if p_team_idx is null or p_team_idx not in (1,2) then raise exception 'Selecciona uno de los dos equipos'; end if;
 
   clean_team := left(trim(coalesce(p_team_name,'')),40);
   clean_captain := left(trim(coalesce(p_captain_name,'')),30);
