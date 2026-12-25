@@ -23,7 +23,7 @@ La partida se desarrolla con tres pantallas que trabajan juntas:
 3. Los familiares no necesitan escanear el QR ni usar sus teléfonos; los dos capitanes registran a sus equipos completos.
 4. El presentador revisa los dos equipos y comienza la partida cuando ambos están completos.
 5. El presentador selecciona una pregunta del banco. En cada pregunta se abre automáticamente el duelo entre los dos capitanes.
-6. El primer capitán que pulsa gana el duelo y la pantalla muestra su nombre y equipo. El presentador decide qué equipo comienza.
+6. El primer capitán que pulsa gana el duelo; la pantalla muestra su nombre y equipo, y su equipo comienza automáticamente.
 7. Durante el tablero, el presentador valida las respuestas. Las respuestas correctas se revelan y suman puntos; los errores se registran como strikes.
 8. Cuando se habilita el robo, el presentador administra la oportunidad de robo desde su panel.
 9. El presentador controla el cierre de la ronda y el avance a la siguiente.
