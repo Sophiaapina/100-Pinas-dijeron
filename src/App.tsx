@@ -367,10 +367,7 @@ export function Admin(){
             <h3>⚔️ Duelo de capitanes</h3>
             {captains.map((x:any)=><p key={x.team_idx}>Equipo {x.team_idx}: <b>{who(x.player_id)||"Capitán"}</b></p>)}
             {g.duel_open?<p className="muted">Esperando el timbre de uno de los capitanes…</p>:<p>Elige qué equipo jugará después del duelo.</p>}
-            {!g.duel_open&&b?.round_no===g.round_no&&t.map((team:any)=>
-              <button className="admin-button gold" key={team.idx}
-                onClick={()=>rpc("set_turn",{g:g.id,t:team.idx})}>Dar turno a {team.name}</button>
-            )}
+            {!g.duel_open&&<p>El equipo que pulsó primero comienza automáticamente.</p>}
           </div>}
           {b&&<p>🔔 Último timbre: <b>{who(b.player_id)||"Jugador"}</b></p>}
           {["lobby","round_end","question"].includes(g.phase)&&g.status==="playing"&&(
@@ -1174,8 +1171,9 @@ export function Board(){
   const duelTeam=t.find((x:any)=>x.idx===duelPlayer?.team_idx);
 
   const showDuelWinner=
-    g.phase==="duel"&&
-    !g.duel_open&&
+    g.phase==="play"&&
+    g.turn_index===0&&
+    g.current_player===duelPlayer?.id&&
     b?.round_no===g.round_no&&
     !!duelPlayer;
 
@@ -1891,7 +1889,7 @@ export function Board(){
             </section>
           )}
 
-          {tvScreen==="game"&&["play","steal"].includes(g.phase)&&(
+          {tvScreen==="game"&&["play","steal"].includes(g.phase)&&!showDuelWinner&&(
             <section className="tv-duel-winner">
               <h2>{g.phase==="steal"?"🚨 TURNO DE ROBO":"🎯 JUGADOR EN TURNO"}</h2>
               {p.find((x:any)=>x.id===g.current_player)?.avatar_url
