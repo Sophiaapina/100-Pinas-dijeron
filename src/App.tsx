@@ -531,6 +531,13 @@ export function Play({uid}:{uid:string}){
   const [k,setK]=useState(c);
   const {g,t=[],p=[],c:captains=[],v:votes=[]}=useGame(c);
   const me=p.find((x:any)=>x.user_id===uid);
+  useEffect(()=>{
+    if(!me&&g?.status==="lobby"){
+      const availableTeam=captains.some((x:any)=>x.team_idx===1)?2:1;
+      setTeamIdx(availableTeam);
+      setTeamName(availableTeam===1?"Las Piñas":"Los Cocos");
+    }
+  },[captains.length,me?.id,g?.status]);
   const myCaptain=captains.find((x:any)=>x.player_id===me?.id);
   const [phoneSound,setPhoneSound]=useState(false);
   const [noiseFeedback,setNoiseFeedback]=useState(false);
@@ -875,8 +882,8 @@ export function Play({uid}:{uid:string}){
             <input className="phone-input" placeholder="Ej. 492459" inputMode="numeric" value={k} onChange={e=>setK(e.target.value)}/>
             <label className="phone-label">¿QUÉ EQUIPO VAS A REGISTRAR?</label>
             <select className="phone-input" value={teamIdx} onChange={e=>{const idx=Number(e.target.value);setTeamIdx(idx);setTeamName(idx===1?"Las Piñas":"Los Cocos");}}>
-              <option value={1}>Equipo 1</option>
-              <option value={2}>Equipo 2</option>
+              <option value={1} disabled={captains.some((x:any)=>x.team_idx===1)}>Equipo 1 {captains.some((x:any)=>x.team_idx===1)?"· ya registrado":""}</option>
+              <option value={2} disabled={captains.some((x:any)=>x.team_idx===2)}>Equipo 2 {captains.some((x:any)=>x.team_idx===2)?"· ya registrado":""}</option>
             </select>
             <label className="phone-label">NOMBRE DEL EQUIPO</label>
             <input className="phone-input" placeholder="Ej. Las Piñas" value={teamName} onChange={e=>setTeamName(e.target.value)}/>
