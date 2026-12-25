@@ -1830,6 +1830,42 @@ export function Board(){
       @media(min-width:700px){
         .tv-captain-card{min-height:245px;justify-content:center}
       }
+
+      /* Ajuste integral de la pantalla de juego: todo visible sin scroll en TV. */
+      @media(min-width:700px){
+        .tv-is-playing{height:100vh;height:100svh;min-height:0;max-height:100svh;overflow:hidden;gap:6px;padding:8px 14px}
+        .tv-is-playing>header{flex:0 0 58px;min-height:58px;padding:5px 14px}
+        .tv-is-playing .tv-layout{flex:1 1 0;min-height:0;height:0;overflow:hidden;display:flex;flex-direction:column}
+        .tv-is-playing .tv-main{flex:1 1 0;min-height:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:8px 12px}
+        .tv-is-playing .tv-phase{flex:0 0 auto;font-size:clamp(.72rem,1vw,.95rem);line-height:1;margin:0}
+        .tv-is-playing .tv-duel-winner{flex:0 0 auto;min-height:0;padding:6px 10px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 #b78b37}
+        .tv-is-playing .tv-duel-winner h2{font-size:clamp(1rem,1.8vw,1.45rem);line-height:1;margin:0 0 4px}
+        .tv-is-playing .tv-turn-avatar,.tv-is-playing .tv-turn-avatar-placeholder{width:clamp(48px,6vh,66px);height:clamp(48px,6vh,66px);font-size:2.5rem;border-width:4px;box-shadow:0 0 0 3px #e8508a;margin:2px auto 4px}
+        .tv-is-playing .duel-name{font-size:clamp(1.45rem,2.5vw,2.1rem);line-height:1;margin:2px 0}
+        .tv-is-playing .tv-duel-winner p{font-size:clamp(.72rem,.95vw,.9rem)!important;line-height:1.05;margin:3px 0}
+        .tv-is-playing .tv-answers{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-content:center;margin:0}
+        .tv-is-playing .tv-answer{height:clamp(34px,4.5vh,46px);min-height:0;padding:3px 8px;font-size:clamp(.75rem,1.05vw,1rem);line-height:1;border-width:2px;box-shadow:0 2px 0 #a27a2f}
+        .tv-is-playing .tv-answer span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .tv-is-playing .tv-points{flex:0 0 auto}
+        .tv-is-playing .tv-strikes{flex:0 0 16px;min-height:16px;font-size:1rem;line-height:1;margin:0}
+        .tv-is-playing .tv-scoreboard{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+        .tv-is-playing .tv-team{padding:4px 7px;border-radius:10px;border-width:2px}
+        .tv-is-playing .tv-team-name{font-size:clamp(.68rem,.82vw,.82rem);line-height:1.05}
+        .tv-is-playing .tv-score{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1;margin:2px 0}
+        .tv-is-playing .tv-team>div:last-child{font-size:.58rem;line-height:1}
+        .tv-is-playing .tv-footer{flex:0 0 auto;font-size:.55rem;line-height:1}
+      }
+      @media(min-width:700px) and (max-height:760px){
+        .tv-is-playing{padding:4px 8px;gap:3px}
+        .tv-is-playing>header{flex-basis:44px;min-height:44px;padding:3px 9px}
+        .tv-is-playing .tv-main{padding:5px 8px;gap:3px}
+        .tv-is-playing .tv-duel-winner{padding:4px 7px}
+        .tv-is-playing .tv-turn-avatar,.tv-is-playing .tv-turn-avatar-placeholder{width:42px;height:42px;min-width:42px;min-height:42px;margin:1px auto 3px}
+        .tv-is-playing .duel-name{font-size:1.35rem}
+        .tv-is-playing .tv-answer{height:30px;padding:2px 6px}
+        .tv-is-playing .tv-scoreboard{gap:4px}
+        .tv-is-playing .tv-team{padding:3px 5px}
+      }
     `}</style>
 
     {showFinal&&<FinalShow g={g} t={t} p={p} e={events} tp={taps} d={duels}
