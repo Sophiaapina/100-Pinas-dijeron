@@ -3,7 +3,7 @@ begin;
 
 create or replace function public.register_team(
   g uuid,
-  team_idx integer,
+  p_team_idx integer,
   p_team_name text,
   p_captain_name text,
   p_members text[]
@@ -26,7 +26,7 @@ begin
     raise exception 'El registro de equipos ya está cerrado';
   end if;
   if auth.uid() is null then raise exception 'Inicia la sesión del teléfono'; end if;
-  if team_idx not in (1,2) then raise exception 'Selecciona uno de los dos equipos'; end if;
+  if p_team_idx not in (1,2) then raise exception 'Selecciona uno de los dos equipos'; end if;
 
   clean_team := left(trim(coalesce(p_team_name,'')),40);
   clean_captain := left(trim(coalesce(p_captain_name,'')),30);
@@ -40,12 +40,9 @@ begin
     raise exception 'El equipo puede tener hasta 30 personas contando al capitán';
   end if;
 
-  select count(*) into captain_total
-  from public.captains
-  where game_id=g and round_no=0 and team_idx=team_idx;
   if exists (
     select 1 from public.captains c
-    where c.game_id=g and c.round_no=0 and c.team_idx=register_team.team_idx
+    where c.game_id=g and c.round_no=0 and c.team_idx=p_team_idx
   ) then
     raise exception 'Ese equipo ya tiene capitán. El otro teléfono debe registrar el equipo contrario';
   end if;
@@ -53,9 +50,9 @@ begin
     raise exception 'Este teléfono ya registró un equipo';
   end if;
 
-  update public.teams set name=clean_team where game_id=g and idx=team_idx;
+  update public.teams set name=clean_team where game_id=g and idx=p_team_idx;
   insert into public.players(game_id,user_id,name,team_idx,turn_order,connected)
-  values(g,auth.uid(),clean_captain,team_idx,0,true)
+  values(g,auth.uid(),clean_captain,p_team_idx,0,true)
   returning * into captain_player;
 
   for member_name in
@@ -65,7 +62,7 @@ begin
   loop
     if lower(member_name) <> lower(clean_captain) then
       insert into public.players(game_id,user_id,name,team_idx,turn_order,connected)
-      values(g,gen_random_uuid(),member_name,team_idx,member_order,false);
+      values(g,gen_random_uuid(),member_name,p_team_idx,member_order,false);
       member_order := member_order + 1;
     end if;
   end loop;
@@ -75,7 +72,7 @@ begin
   end if;
 
   insert into public.captains(game_id,round_no,team_idx,player_id,vote_count,tie_broken)
-  values(g,0,team_idx,captain_player.id,0,false);
+  values(g,0,p_team_idx,captain_player.id,0,false);
 end;
 $$;
 
