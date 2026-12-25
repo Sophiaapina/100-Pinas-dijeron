@@ -217,7 +217,13 @@ begin
 end;
 $$;
 
-revoke execute on function public.join_game(text,text) from authenticated;
+revoke all on function public.join_game(text,text) from public, anon, authenticated;
+revoke all on function public.register_team(uuid,integer,text,text,text[]) from public, anon;
+revoke all on function public.start_game(uuid) from public, anon;
+revoke all on function public.prepare_round(uuid,uuid) from public, anon;
+revoke all on function public.buzz(uuid) from public, anon;
+revoke all on function public.set_tv_screen(uuid,text) from public, anon;
+
 grant execute on function public.register_team(uuid,integer,text,text,text[]) to authenticated;
 grant execute on function public.start_game(uuid) to authenticated;
 grant execute on function public.prepare_round(uuid,uuid) to authenticated;
