@@ -1757,7 +1757,7 @@ export function Board(){
         .tv-team{padding:5px}
         .tv-score{font-size:1.35rem}
       }
-    `}
+    }
       /* Tablero de juego: distribución compacta para que respuestas y marcador quepan juntos. */
       @media (min-width:700px) and (max-height:1100px){
         .tv-is-playing{height:100vh;height:100svh;min-height:0;overflow:hidden;gap:7px;padding:10px 16px}
@@ -1794,7 +1794,7 @@ export function Board(){
         .tv-is-playing .tv-scoreboard{gap:5px}
         .tv-is-playing .tv-team{padding:4px 7px}
       }
-</style>
+    `}</style>
 
     {showFinal&&<FinalShow g={g} t={t} p={p} e={events} tp={taps} d={duels}
       play={playPattern} onClose={()=>setShowFinal(false)}/>}
