@@ -28,7 +28,6 @@ La partida se desarrolla con tres pantallas que trabajan juntas:
 8. Cuando se habilita el robo, el presentador administra la oportunidad de robo desde su panel.
 9. El presentador controla el cierre de la ronda y el avance a la siguiente.
 10. Al finalizar la partida, la pantalla de TV puede mostrar la presentación final con marcador, equipo ganador, premios individuales, podio y créditos.
-10. Al finalizar la partida, la pantalla de TV puede mostrar la presentación final con marcador, equipo ganador, premios individuales, podio y créditos.
 
 El presentador conserva el control de la partida: puede administrar preguntas, validar respuestas, ajustar el marcador y manejar las pantallas de TV desde el panel.
 
@@ -51,7 +50,7 @@ El presentador conserva el control de la partida: puede administrar preguntas, v
 
 ### Experiencia de los participantes
 - Acceso desde el navegador del teléfono mediante código o QR.
-- Entrada con nombre y autenticación anónima; no se requiere crear una cuenta tradicional.
+- Los dos capitanes se identifican con autenticación anónima; los integrantes solo se registran por nombre.
 - Foto de perfil opcional (selfie).
 - Marcador y puntos de la ronda sincronizados.
 - Un botón de duelo exclusivo para los dos capitanes, disponible al inicio de cada pregunta.
