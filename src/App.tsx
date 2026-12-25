@@ -335,7 +335,7 @@ export function Admin(){
           </div>
           <section style={{padding:16,margin:"14px 0",background:"#102744",border:"1px solid #45617f",borderRadius:14}}>
             <h3 style={{marginTop:0}}>📺 Control de pantallas de TV</h3>
-            <p className="muted">Estos controles solo cambian la pantalla grande. Tu panel de administrador permanece igual y puedes seguir validando respuestas, registrando errores y controlando la partida.</p>
+            <p className="muted">El QR es para los dos capitanes. Ellos registran los nombres de sus equipos; tú conservas el control de preguntas, respuestas correctas, errores, puntos y robo.</p>
             <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
               <button className="admin-button" disabled={g.status!=="lobby"||g.tv_screen==="waiting"}
                 onClick={()=>rpc("set_tv_screen",{g:g.id,s:"waiting"})}>📲 Mostrar QR / sala de espera</button>
@@ -423,7 +423,7 @@ export function Admin(){
             {p.filter((y:any)=>y.team_idx===x.idx).map((y:any)=>
               <div className="player-line" key={y.id}>
                 <span>{y.turn_order+1}. {y.name} {y.connected?"🟢":"⚪"}</span>
-                <button className="admin-button" onClick={()=>rpc("set_team",{p:y.id,t:3-x.idx})}>↔ Cambiar</button>
+                {!captains.some((captain:any)=>captain.player_id===y.id)&&<button className="admin-button" onClick={()=>rpc("set_team",{p:y.id,t:3-x.idx})}>↔ Cambiar</button>}
               </div>
             )}
           </section>)}
@@ -433,7 +433,7 @@ export function Admin(){
           <section className="admin-card">
             <h2>👥 Sala de espera</h2>
             <p className="muted">Participantes registrados: {p.length}</p>
-            {t.map((team:any)=><p key={team.idx}><b>{team.name}:</b> {p.filter((x:any)=>x.team_idx===team.idx).length} integrantes · {captains.find((x:any)=>x.team_idx===team.idx)? "👑 "+who(captains.find((x:any)=>x.team_idx===team.idx).player_id):"Falta capitán"}</p>)
+            {t.map((team:any)=><p key={team.idx}><b>{team.name}:</b> {p.filter((x:any)=>x.team_idx===team.idx).length} integrantes · {captains.find((x:any)=>x.team_idx===team.idx)? "👑 "+who(captains.find((x:any)=>x.team_idx===team.idx).player_id):"Falta capitán"}</p>)}
             {p.map((y:any)=><span className="pill" key={y.id} style={{margin:4}}>{y.name}</span>)}
             <div style={{marginTop:18}}>
               {g.status==="lobby"&&<>
@@ -1963,7 +1963,7 @@ export function Board(){
         </main>
 
         {g.status==="lobby"&&tvScreen==="waiting"&&<aside className="tv-qr">
-          <h3>📱 ¡ÚNETE AL JUEGO!</h3>
+          <h3>📱 REGISTRO DE LOS DOS CAPITANES</h3>
           <QRCodeSVG
             value={playerUrl}
             size={180}
@@ -1972,7 +1972,7 @@ export function Board(){
             level="H"
             includeMargin
           />
-          <p>Escanea para entrar</p>
+          <p>Escanea el QR · un teléfono por equipo</p>
           <p className="tv-code">{g.code}</p>
           <p>CÓDIGO DE LA SALA</p>
         </aside>}
