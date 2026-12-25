@@ -19,7 +19,6 @@ declare
   clean_captain text;
   member_name text;
   member_order integer := 1;
-  captain_total integer;
 begin
   select * into gm from public.games where id = g for update;
   if not found or gm.status <> 'lobby' then
@@ -56,9 +55,9 @@ begin
   returning * into captain_player;
 
   for member_name in
-    select left(trim(x),30)
-    from unnest(coalesce(p_members,'{}'::text[])) as x
-    where trim(coalesce(x,'')) <> ''
+    select left(trim(u.name),30)
+    from unnest(coalesce(p_members,'{}'::text[])) as u(name)
+    where trim(coalesce(u.name,'')) <> ''
   loop
     if lower(member_name) <> lower(clean_captain) then
       insert into public.players(game_id,user_id,name,team_idx,turn_order,connected)
@@ -106,7 +105,7 @@ begin
   update public.games
   set status='playing', phase='lobby', round_no=0, round_points=0,
       strikes=0, active_team=null, current_player=null, duel_open=false,
-      turn_index=0, turn_started_at=null
+      turn_index=0, turn_started_at=null, tv_screen='waiting'
   where id=g;
 end;
 $$;
