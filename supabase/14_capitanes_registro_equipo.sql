@@ -169,6 +169,7 @@ as $$
 declare
   gm public.games;
   me public.players;
+  first_player uuid;
   inserted_count integer;
 begin
   select * into gm from public.games where id=g for update;
@@ -191,7 +192,19 @@ begin
   get diagnostics inserted_count = row_count;
 
   if inserted_count=1 then
-    update public.games set duel_open=false where id=g;
+    select id into first_player
+    from public.players
+    where game_id=g and team_idx=me.team_idx
+    order by turn_order, id
+    limit 1;
+
+    if first_player is null then return false; end if;
+
+    update public.games
+    set duel_open=false, phase='play', active_team=me.team_idx,
+        turn_index=0, strikes=0, current_player=first_player,
+        turn_started_at=clock_timestamp()
+    where id=g;
     return true;
   end if;
   return false;
