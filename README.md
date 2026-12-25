@@ -13,20 +13,21 @@ La partida se desarrolla con tres pantallas que trabajan juntas:
 | Pantalla | Quién la utiliza | Para qué sirve |
 | --- | --- | --- |
 | **Administración** | Presentador / anfitrión | Crea la sala, organiza equipos, controla las rondas, administra preguntas y valida respuestas. |
-| **Jugadores** | Participantes, desde su celular | Entran con un código, eligen equipo según la distribución de la partida, votan por el capitán cuando corresponde y usan el botón de participación. |
+| **Capitanes** | Dos personas, una por equipo | Escanean el mismo QR, registran el nombre de su equipo, su propio nombre y la lista de integrantes. Solo ellos usan el botón del duelo. |
 | **TV / Tablero** | Todos los jugadores | Muestra el QR de acceso, reglas, capitanes, pregunta, respuestas, marcador, efectos y resultado final. |
 
 ### Flujo de una partida
 
-1. El presentador crea una sala y comparte el código o el QR.
-2. Los participantes entran desde sus teléfonos con su nombre.
-3. Al iniciar, el sistema distribuye a los participantes entre dos equipos.
-4. Cada equipo vota una sola vez para elegir a su capitán. El presentador cierra la votación y muestra el resultado.
-5. El presentador selecciona una pregunta del banco para iniciar la ronda.
-6. Los capitanes participan en el duelo de botones para determinar qué equipo comienza.
+1. El presentador crea una sala y comparte el QR con dos personas: una será capitana de cada equipo.
+2. Cada capitán escanea el QR, elige el equipo, escribe el nombre del equipo, su propio nombre y agrega a todos sus integrantes. El capitán se incluye automáticamente.
+3. Los familiares no necesitan escanear el QR ni usar sus teléfonos; los dos capitanes registran a sus equipos completos.
+4. El presentador revisa los dos equipos y comienza la partida cuando ambos están completos.
+5. El presentador selecciona una pregunta del banco. En cada pregunta se abre automáticamente el duelo entre los dos capitanes.
+6. El primer capitán que pulsa gana el duelo y la pantalla muestra su nombre y equipo. El presentador decide qué equipo comienza.
 7. Durante el tablero, el presentador valida las respuestas. Las respuestas correctas se revelan y suman puntos; los errores se registran como strikes.
-8. Cuando se habilita el robo, el capitán del equipo contrario tiene una oportunidad para intentar llevarse los puntos de la ronda.
+8. Cuando se habilita el robo, el presentador administra la oportunidad de robo desde su panel.
 9. El presentador controla el cierre de la ronda y el avance a la siguiente.
+10. Al finalizar la partida, la pantalla de TV puede mostrar la presentación final con marcador, equipo ganador, premios individuales, podio y créditos.
 10. Al finalizar la partida, la pantalla de TV puede mostrar la presentación final con marcador, equipo ganador, premios individuales, podio y créditos.
 
 El presentador conserva el control de la partida: puede administrar preguntas, validar respuestas, ajustar el marcador y manejar las pantallas de TV desde el panel.
@@ -37,8 +38,8 @@ El presentador conserva el control de la partida: puede administrar preguntas, v
 
 ### Panel de administración
 - Crear salas y compartir el código de acceso.
-- Consultar participantes conectados y sus equipos.
-- Cambiar nombres de equipos y mover participantes entre equipos.
+- Consultar los dos equipos registrados y sus integrantes.
+- Cambiar nombres de equipos y mover integrantes (los capitanes permanecen asignados a su equipo).
 - Definir el número de rondas.
 - Iniciar la partida y controlar el flujo del concurso.
 - Seleccionar preguntas y validar respuestas correctas o incorrectas.
@@ -53,8 +54,8 @@ El presentador conserva el control de la partida: puede administrar preguntas, v
 - Entrada con nombre y autenticación anónima; no se requiere crear una cuenta tradicional.
 - Foto de perfil opcional (selfie).
 - Marcador y puntos de la ronda sincronizados.
-- Botón de participación / buzzer según la fase del juego.
-- Reacciones de audiencia y botón de ruido para animar el concurso.
+- Un botón de duelo exclusivo para los dos capitanes, disponible al inicio de cada pregunta.
+- Reacciones de audiencia para animar el concurso.
 - Efectos de sonido y vibración compatibles con el dispositivo.
 
 ### Pantalla de TV
@@ -157,6 +158,7 @@ Para una base de datos nueva, ejecuta una sola vez los archivos en este orden:
 11. `supabase/11_flujo_definitivo_concurso.sql`
 12. `supabase/12_control_pantallas_tv_admin.sql`
 13. `supabase/13_reacciones_con_nombre.sql`
+14. `supabase/14_capitanes_registro_equipo.sql`
 
 **Importante:** si la base de datos ya tiene migraciones aplicadas, no vuelvas a ejecutar todo a ciegas. Aplica únicamente las migraciones que todavía falten y conserva los datos existentes. Las migraciones se ejecutan desde Supabase → **SQL Editor**.
 
@@ -242,7 +244,7 @@ El workflow se ejecuta al hacer push a `main`; también puede iniciarse manualme
 
 ## 🔐 Seguridad y configuración
 
-- La aplicación utiliza autenticación anónima de Supabase para identificar las sesiones de los participantes.
+- La aplicación utiliza autenticación anónima de Supabase para identificar las sesiones de los dos capitanes. Los integrantes registrados desde esos teléfonos son nombres dentro de los equipos y no necesitan sesión propia.
 - Las operaciones de administración se validan en la base de datos mediante las funciones y políticas definidas en SQL.
 - La clave anon es una clave pública de cliente: la protección de los datos depende de las políticas RLS y las funciones SQL del proyecto.
 - Nunca incluyas una clave `service_role`, contraseñas ni otros secretos en el código del navegador, en `.env.example` o en GitHub.
