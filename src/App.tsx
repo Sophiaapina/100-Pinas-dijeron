@@ -1810,6 +1810,26 @@ export function Board(){
         .tv-captain-reveal{grid-template-columns:1fr;max-width:520px}
         .tv-captain-card img,.tv-captain-photo-placeholder{width:96px;height:96px}
       }
+
+      /* Asegura que las fotos nunca invadan las etiquetas ni los nombres. */
+      .tv-captain-card{position:relative;isolation:isolate;min-height:0;gap:0;text-align:center}
+      .tv-captain-card img,.tv-captain-card .tv-captain-photo-placeholder{
+        position:relative!important;z-index:0!important;display:grid!important;
+        width:clamp(76px,9vh,100px)!important;height:clamp(76px,9vh,100px)!important;
+        min-width:76px;min-height:76px;max-width:100%;margin:0 auto 12px!important;
+        border-radius:50%!important;clip-path:none!important;overflow:hidden!important;
+        object-fit:cover!important;flex-shrink:0;border:5px solid #e8508a!important;
+      }
+      .tv-captain-card p,.tv-captain-card h2{
+        position:relative!important;z-index:2!important;display:block;width:100%;
+        max-width:100%;white-space:normal!important;overflow:visible!important;
+        text-overflow:clip!important;overflow-wrap:anywhere;word-break:normal;
+      }
+      .tv-captain-card p{font-size:clamp(.82rem,1.25vw,1.1rem)!important;line-height:1.2!important;margin:5px 0!important}
+      .tv-captain-card h2{font-size:clamp(1.45rem,2.4vw,2.25rem)!important;line-height:1.1!important;margin:7px 0!important}
+      @media(min-width:700px){
+        .tv-captain-card{min-height:245px;justify-content:center}
+      }
     `}</style>
 
     {showFinal&&<FinalShow g={g} t={t} p={p} e={events} tp={taps} d={duels}
