@@ -1794,6 +1794,22 @@ export function Board(){
         .tv-is-playing .tv-scoreboard{gap:5px}
         .tv-is-playing .tv-team{padding:4px 7px}
       }
+
+      /* Revelación de capitanes: fotos contenidas y textos sin solaparse. */
+      .tv-captain-reveal{gap:clamp(10px,1.8vw,22px);margin:clamp(8px,1.5vh,16px) auto;align-items:stretch}
+      .tv-captain-card{min-width:0;padding:clamp(12px,1.8vw,20px);border-width:3px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+      .tv-captain-card img,.tv-captain-photo-placeholder{flex:0 0 auto;width:clamp(84px,11vh,112px);height:clamp(84px,11vh,112px);max-width:100%;object-fit:cover;clip-path:circle(50%);border-width:6px;box-shadow:0 0 0 3px #f7c928;margin:0 auto 9px}
+      .tv-captain-photo-placeholder{font-size:clamp(2.8rem,6vh,4rem)}
+      .tv-captain-card p{font-size:clamp(.85rem,1.4vw,1.15rem);line-height:1.15;margin:5px 0;overflow-wrap:anywhere}
+      .tv-captain-card h2{font-size:clamp(1.5rem,2.6vw,2.35rem);line-height:1.05;margin:6px 0;overflow-wrap:anywhere}
+      @media(min-width:700px) and (max-height:1100px){
+        .tv-is-playing:has(.tv-captain-reveal){gap:7px}
+        .tv-captain-reveal{max-width:1100px}
+      }
+      @media(max-width:650px){
+        .tv-captain-reveal{grid-template-columns:1fr;max-width:520px}
+        .tv-captain-card img,.tv-captain-photo-placeholder{width:96px;height:96px}
+      }
     `}</style>
 
     {showFinal&&<FinalShow g={g} t={t} p={p} e={events} tp={taps} d={duels}
