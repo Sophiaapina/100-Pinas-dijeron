@@ -217,6 +217,7 @@ begin
 end;
 $$;
 
+revoke execute on function public.join_game(text,text) from authenticated;
 grant execute on function public.register_team(uuid,integer,text,text,text[]) to authenticated;
 grant execute on function public.start_game(uuid) to authenticated;
 grant execute on function public.prepare_round(uuid,uuid) to authenticated;
